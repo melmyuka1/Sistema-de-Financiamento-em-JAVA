@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Financiamento</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="topo">
+        <div>
+            <h1>Sistema de Financiamento</h1>
+            <p>Evolução do projeto de faculdade: agora com Spring Boot, banco de dados e interface web.</p>
+        </div>
+        <a class="btn btn-primario" th:href="@{/financiamentos/novo}">+ Novo financiamento</a>
+    </header>
+
+    <div class="card">
+        <table th:if="${not #lists.isEmpty(financiamentos)}">
+            <thead>
+            <tr>
+                <th>Descrição</th>
+                <th>Valor do imóvel</th>
+                <th>Valor financiado</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${financiamentos}">
+                <td th:text="${f.descricao}">Descrição</td>
+                <td th:text="${'R$ ' + #numbers.formatDecimal(f.valorImovel, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td th:text="${'R$ ' + #numbers.formatDecimal(f.valorFinanciamento, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td class="acoes">
+                    <a class="btn btn-secundario" th:href="@{/financiamentos/{id}/editar(id=${f.id})}">Editar</a>
+                    <form th:action="@{/financiamentos/{id}/excluir(id=${f.id})}" method="post"
+                          onsubmit="return confirm('Excluir este financiamento?');">
+                        <button type="submit" class="btn btn-perigo">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td>Total</td>
+                <td th:text="${'R$ ' + #numbers.formatDecimal(totalImoveis, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td th:text="${'R$ ' + #numbers.formatDecimal(totalFinanciamentos, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
+                <td></td>
+            </tr>
+            </tfoot>
+        </table>
+
+        <p class="vazio" th:if="${#lists.isEmpty(financiamentos)}">
+            Nenhum financiamento cadastrado ainda.
+        </p>
+    </div>
+</div>
+</body>
+</html>
