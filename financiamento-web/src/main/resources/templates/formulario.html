@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Financiamento</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="topo">
+        <div>
+            <h1 th:text="${financiamento.id == null} ? 'Novo financiamento' : 'Editar financiamento'">Financiamento</h1>
+        </div>
+    </header>
+
+    <div class="card">
+        <form class="formulario" th:action="@{/financiamentos}" th:object="${financiamento}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <div class="campo">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" th:field="*{descricao}" placeholder="Ex: Apartamento Centro">
+                <div class="erro" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="valorImovel">Valor do imóvel (R$)</label>
+                <input type="number" step="0.01" id="valorImovel" th:field="*{valorImovel}">
+                <div class="erro" th:if="${#fields.hasErrors('valorImovel')}" th:errors="*{valorImovel}"></div>
+            </div>
+
+            <div class="campo">
+                <label for="valorFinanciamento">Valor do financiamento (R$)</label>
+                <input type="number" step="0.01" id="valorFinanciamento" th:field="*{valorFinanciamento}">
+                <div class="erro" th:if="${#fields.hasErrors('valorFinanciamento')}" th:errors="*{valorFinanciamento}"></div>
+            </div>
+
+            <div class="form-acoes">
+                <button type="submit" class="btn btn-primario">Salvar</button>
+                <a class="btn btn-secundario" th:href="@{/financiamentos}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
